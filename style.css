@@ -1082,3 +1082,8 @@ header h1, header p {
     display: none;
   }
 }
+/* Allow the expanded navigation to wrap */
+nav ul.menu { flex-wrap: wrap; }
+
+nav ul.menu > li.education-menu-column { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+nav ul.menu > li.education-menu-column > a { text-align: center; }
