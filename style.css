@@ -1087,3 +1087,26 @@ nav ul.menu { flex-wrap: wrap; }
 
 nav ul.menu > li.education-menu-column { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
 nav ul.menu > li.education-menu-column > a { text-align: center; }
+
+/* Project dropdown */
+nav ul.menu > li.project-dropdown {position:relative; overflow:visible;}
+nav ul.menu > li.project-dropdown > ul.project-submenu {display:flex; flex-direction:column; flex-wrap:nowrap; gap:4px; position:absolute; top:100%; left:auto; right:0; width:max-content; min-width:245px; max-width:90vw; margin:0; padding:8px; background:#fff; border-radius:12px; box-shadow:0 8px 24px #0003; z-index:1000; opacity:0; visibility:hidden; pointer-events:none; list-style:none;}
+nav ul.menu > li.project-dropdown:hover > ul.project-submenu, nav ul.menu > li.project-dropdown:focus-within > ul.project-submenu {opacity:1; visibility:visible; pointer-events:auto;}
+nav ul.menu > li.project-dropdown > ul.project-submenu > li {display:block; width:100%; margin:0; padding:0;}
+nav ul.menu > li.project-dropdown > ul.project-submenu > li > a {display:block; white-space:normal; text-align:left; color:#292633; background:#efebdc; padding:12px 15px; border-radius:8px; font-size:15px; text-decoration:none;}
+nav ul.menu > li.project-dropdown > ul.project-submenu > li > a:hover, nav ul.menu > li.project-dropdown > ul.project-submenu > li > a:focus-visible {background:#39202d; color:white;}
+nav ul.menu > li.project-dropdown > a::after {content:' ▾'; font-size:12px;}
+@media(max-width:700px){nav ul.menu > li.project-dropdown > ul.project-submenu {right:auto; left:0; min-width: min(245px, 85vw);}}
+
+/* Unified subject navigation */
+nav ul.menu > li.subject-menu {position:relative; overflow:visible; max-width:100%;}
+.subject-menu details {position:relative;}
+.subject-menu summary {list-style:none; cursor:pointer; background:#39202d; color:white; border:1px solid #a98e76; border-radius:10px; padding:12px 18px; font-weight:700; text-align:center; font-size:16px;}
+.subject-menu summary::-webkit-details-marker {display:none;}
+.subject-menu summary::after {content:' ▾';}
+.subject-menu details[open] summary::after {content:' ▴';}
+nav ul.menu .subject-menu ul.subject-links {display:flex; flex-direction:column; gap:4px; position:absolute; top:100%; left:50%; transform:translateX(-50%); width:max-content; min-width:245px; max-width:85vw; margin:0; padding:8px; background:white; border-radius:12px; box-shadow:0 8px 24px #0003; z-index:2000; list-style:none;}
+nav ul.menu .subject-menu details:not([open]) ul.subject-links {display:none;}
+nav ul.menu .subject-menu ul.subject-links li {display:block; width:100%; margin:0; padding:0;}
+nav ul.menu .subject-menu ul.subject-links a {display:block; white-space:normal; text-align:center; color:#292633; background:#efebdc; padding:12px 15px; border-radius:8px; font-size:15px;}
+nav ul.menu .subject-menu ul.subject-links a:hover,nav ul.menu .subject-menu ul.subject-links a.active {background:#39202d;color:white;}

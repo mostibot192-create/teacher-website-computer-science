@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Підсумковий проєкт</title>
+<link href="style.css" rel="stylesheet"/><link href="images/icon.png" rel="icon"/><style>
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+            padding: 8px 0;
+            margin-top: 5px;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #39202D;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        .dropdown-menu a:last-child { border-bottom: none; }
+        .dropdown-menu a:hover {
+            background: linear-gradient(135deg, #39202D, #C4AB7D);
+            color: white;
+            padding-left: 25px;
+        }
+        .menu > li.dropdown > a::after {
+            content: " ▼";
+            font-size: 10px;
+        }
+        .practice-hero {
+            background: linear-gradient(135deg, #39202D, #636D64);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .practice-hero::before {
+            content: "📚";
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            bottom: -30px;
+            right: -30px;
+            transform: rotate(-15deg);
+        }
+        .hero-content { flex: 2; }
+        .hero-content h2 { font-size: 2.2em; margin-bottom: 15px; color: #FFD700; }
+        .hero-content p { font-size: 1.1em; line-height: 1.5; }
+        .hero-photo { flex: 1; text-align: center; }
+        .hero-photo img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFD700;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .hero-photo img:hover { transform: scale(1.05); }
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 50px 0;
+        }
+        .practice-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-left: 5px solid #C4AB7D;
+            display: flex;
+            flex-direction: column;
+        }
+        .practice-card:hover { transform: translateY(-5px); }
+        .practice-card h3 {
+            color: #39202D;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #C4AB7D;
+            padding-bottom: 10px;
+        }
+        .practice-card ul { padding-left: 20px; flex: 1; }
+        .practice-card li { margin: 12px 0; line-height: 1.5; }
+        .timeline {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 50px 0 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .timeline h3 {
+            color: #39202D;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            text-align: center;
+        }
+        .lessons-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .lesson-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border-left: 3px solid #C4AB7D;
+            font-size: 0.95em;
+        }
+        .materials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            flex: 1;
+        }
+        .material-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #39202D;
+            transition: all 0.3s ease;
+            border-left: 4px solid #C4AB7D;
+        }
+        .material-link:hover {
+            background: #39202D;
+            color: white;
+            transform: translateX(5px);
+        }
+        .material-link:hover .material-icon { color: #FFD700; }
+        .material-icon { font-size: 1.3em; }
+        .material-info { flex: 1; }
+        .material-title { font-weight: bold; margin-bottom: 3px; font-size: 0.95em; }
+        .material-type { font-size: 0.75em; opacity: 0.7; }
+        @media (max-width: 768px) {
+            .practice-hero { padding: 30px 20px; flex-direction: column; text-align: center; margin-bottom: 30px; }
+            .hero-content { text-align: center; }
+            .practice-hero h2 { font-size: 1.6em; }
+            .hero-photo img { width: 140px; height: 140px; }
+            .practice-grid { grid-template-columns: 1fr; gap: 30px; margin: 30px 0; }
+            .lessons-list { grid-template-columns: 1fr; }
+            .timeline { padding: 25px; margin: 30px 0; }
+        }
+    </style><style>
+.work-list{display:grid;gap:10px;margin:20px 0}.work-item{border:1px solid #8885;border-radius:10px;overflow:hidden}.work-item summary{cursor:pointer;padding:14px 18px;display:list-item}.work-item summary span{display:inline-block;vertical-align:middle;margin-left:8px}.work-item summary small{display:block;opacity:.8;margin-top:4px}.work-body{padding:12px 18px}.work-body h2{font-size:1.2rem}.work-body .practice-card,.work-body .timeline{margin:10px 0;padding:12px;min-height:0}.work-body li{margin:4px 0}.work-content{display:block}.work-body h3{font-size:1.05rem}
+</style><style>.ktp-scroll{overflow-x:auto;margin:12px 0}.ktp-table{border-collapse:collapse;width:100%;min-width:680px;font-size:.9rem}.ktp-table th,.ktp-table td{border:1px solid #8885;padding:9px;text-align:left;vertical-align:top}.ktp-table th{background:#39202D;color:white}.ktp-table td{overflow-wrap:anywhere}</style><style>details{background:white;padding:20px;border-radius:12px}summary{font-weight:bold;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}</style><style>.work-downloads{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px;padding:12px 0;border-top:1px solid #c8c8c8}.work-downloads a{display:inline-flex;align-items:center;padding:10px 15px;border-radius:8px;background:#39202d;color:#fff!important;font-weight:600;text-decoration:none!important;border:1px solid #79616d}.work-downloads a:hover{background:#604052}.work-downloads a:focus-visible{outline:3px solid #b78d56;outline-offset:3px}</style><style>.project-content{max-width:1000px;margin:auto;padding:24px 16px}.project-content section{padding:20px;margin:18px 0;border:1px solid #aaa;border-radius:12px;background:var(--card-bg,#fff);color:#29252a}.project-content table{width:100%;border-collapse:collapse}.project-content td,.project-content th{padding:8px;border:1px solid #aaa;text-align:left}.project-content input{max-width:140px;padding:8px;margin:8px}.project-content button{padding:8px 12px;cursor:pointer}.project-content a{color:#58364e;text-decoration:underline}.project-nav{padding:12px;background:#fff;border-radius:8px}.exercise{padding:10px 0;border-bottom:1px solid #ccc}</style></head><body>
+<button class="menu-toggle" id="menuToggle">☰</button>
+<header id="mainHeader">
+<div class="container">
+<nav>
+<ul class="menu">
+<li><a href="index.html">Головна</a></li>
+<li><a href="about.html">Про вчителя</a></li>
+<li><a href="materials.html">Матеріали</a></li>
+<li><a href="methodology.html">Методика</a></li>
+<li><a href="planning.html">Планування</a></li>
+<li><a href="tests.html">Тести</a></li>
+<li><a href="contacts.html">Контакти</a></li>
+<li class="subject-menu"><details><summary>Методика інформатики</summary><ul class="subject-links"><li><a href="professional.html">Інформатика у ЗП(ПТ)О</a></li><li><a href="college.html">Інформатика в ЗФПО</a></li><li><a aria-current="page" class="active" href="project.html">Підсумковий проєкт</a></li></ul></details></li>
+<li class="dropdown">
+<a href="#">Педагогічна практика</a>
+<ul class="dropdown-menu">
+<li><a href="practice.html">📝 Практика ЗЗСО</a></li>
+<li><a data-practice="3" href="#">🌐 Практика 3</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</header>
+<main style="max-width:1050px;margin:30px auto;padding:20px"><div class="container project-content"><h1>Підсумковий навчальний проєкт</h1><p>Шипук Богдан Володимирович · 4АПО · 181 «Харчові технології»</p><h2>Автоматизація розрахунку собівартості харчової продукції в Excel</h2><nav class="project-nav"><a href="#passport">1. Паспорт</a> · <a href="#lessons">2. Заняття</a> · <a href="#practice">3. Практика</a> · <a href="#interactive">4. Інтерактив</a> · <a href="#assessment">5. Оцінювання</a></nav><div class="work-downloads"><a download="" href="downloads/Project_17h.docx">Завантажити проєкт (Word)</a></div><section id="passport"><h2>1. Методичний паспорт</h2><p>Дисципліна: інформаційні технології. Мета: навчити автоматизувати виробничі розрахунки, перевіряти дані та обґрунтовувати рішення. Очікуваний продукт: книга Excel з формулами, сценаріями та діаграмою. ЗК6, СК6, РН11, РН13 — орієнтири за аналізом стандарту в ЛК 7. Міжпредметні зв’язки: математика (одиниці, відсотки), економіка (собівартість, прибуток), технологія харчових виробництв (норми сировини).</p><p>Аналіз програм ЛК 8 охоплює споріднену ОПП 015.37 та фармацію; це порівняльна основа, а не затверджений силабус 181. Нижче — авторський проєкт тематичного модуля.</p><h3>Календарно-тематичне планування</h3><table><thead><tr><th>№</th><th>Тема</th><th>ЛК</th><th>ПЗ</th><th>СР</th></tr></thead><tbody><tr><td>1</td><td>Електронні таблиці та одиниці вимірювання</td><td>2</td><td>0</td><td>1</td></tr><tr><td>2</td><td>Формули та калькуляція сировини</td><td>0</td><td>2</td><td>1</td></tr><tr><td>3</td><td>Автоматизація розрахунку собівартості</td><td>2</td><td>2</td><td>1</td></tr><tr><td>4</td><td>Сценарний аналіз та візуалізація даних</td><td>0</td><td>2</td><td>1</td></tr><tr><td>5</td><td>Контроль, корекція та захист проєкту</td><td>0</td><td>2</td><td>1</td></tr><tr><th colspan="2">Разом, 17 год</th><th>4</th><th>8</th><th>5</th></tr></tbody></table><h3>Інструктаж з БЖД</h3><p>Перед роботою перевірити робоче місце, повідомити викладача про несправності. Не торкатися кабелів, розеток та обладнання мокрими руками; не ремонтувати ПК самостійно. Дотримуватися зручної посадки, робити перерви за вказівкою викладача. У разі запаху гару або несправності припинити роботу та повідомити викладача. Після заняття зберегти файли й завершити роботу за інструкцією.</p><ul><li><a href="college.html#lk7-sr16">ЛК 7 + СР 16 — нормативна база та стандарт</a></li><li><a href="college.html#lk8-sr17">ЛК 8 + СР 17 — Порівняльний аналіз програм</a></li><li><a href="college.html#pz3-sr18">ПЗ 3 + СР 18 — Порівняльний аналіз і карта наступності</a></li></ul><h3>Фахова основа</h3><p>Орієнтир для фахової адаптації — ОПП «Виробництво харчової продукції» Вінницького фахового коледжу НУХТ (181), наявність якої підтверджує ЄДЕБО. Це не силабус дисципліни: конкретний робочий документ ще потребує підтвердження. <a href="https://registry.edbo.gov.ua/university/414/study-programs">ЄДЕБО: освітні програми</a>.</p></section><section id="lessons"><h2>2. Розробки занять</h2><p>Проблемне питання: як зміна ціни сировини впливає на прибуток? Демонстрація формул, групове обговорення, самостійна робота та рефлексія. Мікровикладання: 10 хв.</p><ul><li><a href="college.html#lk9-sr19">ЛК 9 + СР 19. Методи навчання та фаховий кейс</a></li><li><a href="college.html#lk10-sr20">ЛК 10 + СР 20. Організація самостійної та проєктної роботи</a></li><li><a href="college.html#lz11-sr24">ЛЗ 11 + СР 24 — Мікровикладання</a></li></ul><h3>Методичні матеріали</h3><p>Практичне заняття (90 хв): організація та БЖД — 5 хв; проблемний кейс — 10; демонстрація — 15; самостійна робота — 40; взаємоперевірка — 10; рефлексія — 10. Кейс: як зростання ціни картоплі змінює прибуток?</p></section><section id="practice"><h2>3. Диференційована практика</h2><p>Базовий рівень — маса й вартість сировини; фаховий — автоматична калькуляція; творчий — сценарії, рентабельність та діаграма.</p><ul><li><a href="college.html#lz8-sr21">ЛЗ 8 + СР 21. Трирівнева практична робота та інструктивно-технологічна картка</a></li></ul><h3>Методичні матеріали</h3><p>Базовий: створити таблицю продуктів, перевести грами в кілограми, обчислити вартість. Фаховий: додати кількість порцій, абсолютне посилання на неї, суму витрат та ціну порції. Творчий: порівняти ціни картоплі 25 і 30 грн/кг, побудувати діаграму прибутку та пояснити результат.</p></section><section id="interactive"><h2>4. Інтерактивний дидактичний комплекс</h2><p>Навчальні ціни умовні. Картопля 120 г/порцію, 25 грн/кг; морква 30 г, 30 грн/кг; олія 10 г, 70 грн/кг. Додаткові витрати 100 грн, ціна реалізації 12 грн.</p><h3>Візуалізатор калькуляції</h3><label>Кількість порцій <input id="qty" max="10000" min="1" type="number" value="50"/></label> <label>Ціна картоплі, грн/кг <input id="price" min="0" type="number" value="25"/></label><p aria-live="polite" id="calc"></p><h3>Три діагностичні вправи</h3><div class="exercise"><label for="q0">Маса картоплі для 50 порцій, кг</label><input id="q0" step="any" type="number"/><button onclick="check(0,6)" type="button">Перевірити</button><p aria-live="polite" id="r0"></p><details><summary>Підказка</summary>120 × 50 / 1000</details></div><div class="exercise"><label for="q1">Собівартість партії з 50 порцій, грн</label><input id="q1" step="any" type="number"/><button onclick="check(1,330)" type="button">Перевірити</button><p aria-live="polite" id="r1"></p><details><summary>Підказка</summary>230 + 100</details></div><div class="exercise"><label for="q2">Прибуток після підвищення ціни картоплі до 30 грн/кг, грн</label><input id="q2" step="any" type="number"/><button onclick="check(2,240)" type="button">Перевірити</button><p aria-live="polite" id="r2"></p><details><summary>Підказка</summary>600 − 360</details></div><ul><li><a href="college.html#lz10-sr23">ЛЗ 10 + СР 23. Каталог цифрових освітніх ресурсів</a></li></ul><h3>Методичні матеріали</h3><p>Для 50 порцій: картопля 120 г за 25 грн/кг, морква 30 г за 30 грн/кг, олія 10 г за 70 грн/кг; додаткові витрати 100 грн, реалізація 12 грн/порцію. Контроль: маса картоплі 6 кг, собівартість 330 грн, прибуток 270 грн; після зміни ціни картоплі до 30 грн/кг прибуток 240 грн.</p></section><section id="assessment"><h2>5. Оцінювання та надолуження</h2><p>Практична робота: шість критеріїв по 0–2 бали (структура, формули, автоматизація, калькуляція, сценарії, діаграма та висновок). Окремий звіт КВМ з тренажера збережено в оригінальній шкалі 2+1+1. Корекція: переведення одиниць, абсолютні посилання, калькуляція та повторний контроль.</p><ul><li><a href="college.html#lz9-sr22">ЛЗ 9 + СР 22. Контрольно-вимірювальні матеріали</a></li></ul><p><a href="#interactive">Перейти до діагностичних вправ</a></p><h3>Методичні матеріали</h3><p>Шість критеріїв: структура, формули, автоматизація, калькуляція, сценарії, діаграма з висновком. За кожним: 0 — відсутній, 1 — частково правильний, 2 — правильний і самостійний. Максимум 12. Повторна діагностика після корекції.</p><h3>Картки надолуження освітніх втрат</h3><details><summary>Одиниці вимірювання</summary><p>Помилка: грами використано як кілограми. Корекція: поділити на 1000. Повтор: 120 г × 50 = 6 кг.</p></details><details><summary>Абсолютні посилання</summary><p>Помилка: кількість порцій зміщується при копіюванні. Корекція: зафіксувати клітинку $B$1. Повтор: скопіювати формулу на три рядки та перевірити маси 6; 1,5; 0,5 кг.</p></details><details><summary>Калькуляція</summary><p>Помилка: пропущено додаткові витрати. Корекція: додати 100 грн до суми сировини. Повтор: 230 + 100 = 330 грн.</p></details></section><script>function update(){let n=Number(document.getElementById('qty').value),p=Number(document.getElementById('price').value);let o=document.getElementById('calc');if(!Number.isInteger(n)||n<1||n>10000||p<0||document.getElementById('price').value===''){o.textContent='Введіть коректні дані.';return;}let c=n*(.12*p+.03*30+.01*70)+100,profit=n*12-c;o.textContent=`Собівартість: ${c.toFixed(2)} грн · Порція: ${(c/n).toFixed(2)} грн · Прибуток: ${profit.toFixed(2)} грн · Рентабельність: ${(profit/c*100).toFixed(2)} %`;}function check(i,a){let v=document.getElementById('q'+i).value;document.getElementById('r'+i).textContent=v===''?'Введіть відповідь.':Math.abs(Number(v)-a)<.005?'Правильно!':'Спробуйте ще раз, скористайтеся підказкою.';}document.getElementById('qty').addEventListener('input',update);document.getElementById('price').addEventListener('input',update);update();</script></div></main><footer class="footer">
+<div class="footer-content">
+<div class="footer-text">© 2026 Вчитель інформатики - Шипук Богдан Володимирович</div>
+<div class="social-links">
+<a class="social-link" href="tel:+380628133862">📞 +38 (062) 813-38-62</a>
+<span class="contact-separator">|</span>
+<a class="social-link" href="https://instagram.com/mostikik" target="_blank">📷 @mostikik</a>
+<span class="contact-separator">|</span>
+<a class="social-link telegram" href="https://t.me/mostiKik" target="_blank">✈️ @mostiKik</a>
+</div>
+</div>
+</footer><script src="script.js"></script><script>function openWork(){var el=document.getElementById(location.hash.slice(1));if(el && el.tagName==="DETAILS"){el.open=true;el.scrollIntoView();}} openWork();window.addEventListener("hashchange",openWork);</script></body></html>
