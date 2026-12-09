@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Педагогічна практика в ЗПО</title><link href="style.css" rel="stylesheet"/><link href="images/icon.png" rel="icon"/><style>
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+            padding: 8px 0;
+            margin-top: 5px;
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            margin-top: 0;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #39202D;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            border-bottom: 1px solid #eee;
+        }
+        .dropdown-menu a:last-child { border-bottom: none; }
+        .dropdown-menu a:hover {
+            background: linear-gradient(135deg, #39202D, #C4AB7D);
+            color: white;
+            padding-left: 25px;
+        }
+        .menu > li.dropdown > a::after {
+            content: " ▼";
+            font-size: 10px;
+        }
+        .practice-hero {
+            background: linear-gradient(135deg, #39202D, #636D64);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .practice-hero::before {
+            content: "📚";
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            bottom: -30px;
+            right: -30px;
+            transform: rotate(-15deg);
+        }
+        .hero-content { flex: 2; }
+        .hero-content h2 { font-size: 2.2em; margin-bottom: 15px; color: #FFD700; }
+        .hero-content p { font-size: 1.1em; line-height: 1.5; }
+        .hero-photo { flex: 1; text-align: center; }
+        .hero-photo img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #FFD700;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        .hero-photo img:hover { transform: scale(1.05); }
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 50px 0;
+        }
+        .practice-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-left: 5px solid #C4AB7D;
+            display: flex;
+            flex-direction: column;
+        }
+        .practice-card:hover { transform: translateY(-5px); }
+        .practice-card h3 {
+            color: #39202D;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #C4AB7D;
+            padding-bottom: 10px;
+        }
+        .practice-card ul { padding-left: 20px; flex: 1; }
+        .practice-card li { margin: 12px 0; line-height: 1.5; }
+        .timeline {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin: 50px 0 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .timeline h3 {
+            color: #39202D;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            text-align: center;
+        }
+        .lessons-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .lesson-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border-left: 3px solid #C4AB7D;
+            font-size: 0.95em;
+        }
+        .materials-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            flex: 1;
+        }
+        .material-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #39202D;
+            transition: all 0.3s ease;
+            border-left: 4px solid #C4AB7D;
+        }
+        .material-link:hover {
+            background: #39202D;
+            color: white;
+            transform: translateX(5px);
+        }
+        .material-link:hover .material-icon { color: #FFD700; }
+        .material-icon { font-size: 1.3em; }
+        .material-info { flex: 1; }
+        .material-title { font-weight: bold; margin-bottom: 3px; font-size: 0.95em; }
+        .material-type { font-size: 0.75em; opacity: 0.7; }
+        @media (max-width: 768px) {
+            .practice-hero { padding: 30px 20px; flex-direction: column; text-align: center; margin-bottom: 30px; }
+            .hero-content { text-align: center; }
+            .practice-hero h2 { font-size: 1.6em; }
+            .hero-photo img { width: 140px; height: 140px; }
+            .practice-grid { grid-template-columns: 1fr; gap: 30px; margin: 30px 0; }
+            .lessons-list { grid-template-columns: 1fr; }
+            .timeline { padding: 25px; margin: 30px 0; }
+        }
+    </style><style>.zhero{background:linear-gradient(135deg,#39202D,#636D64);color:white;padding:clamp(24px,5vw,56px);border-radius:20px;margin:24px 0}.zhero h1{color:#fff;font-size:clamp(26px,4vw,44px);line-height:1.2;margin:12px 0}.zhero p{color:#fff;line-height:1.6}.zstats,.zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:20px 0 36px}.zstats div,.zlesson,.zinfo{background:white;color:#39202D;border:1px solid #e5ded3;border-radius:16px;padding:22px;box-shadow:0 4px 16px #39202d0b}.zstats strong{display:block;font-size:32px}.zmeta{font-size:13px;color:#636D64;font-weight:bold}.zlesson h3{font-size:19px;line-height:1.4;margin:12px 0}.zlinks{display:flex;flex-wrap:wrap;gap:8px}.zlinks a{background:#f4efe6;color:#39202D;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px}.zlinks a:hover{background:#39202D;color:white}.zinfo{line-height:1.7;margin:20px 0 36px}.zsection{margin-top:30px}.dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;margin-top:0}</style></head><body><header id="mainHeader">
+<div class="container">
+<nav>
+<ul class="menu">
+<li><a class="active" href="index.html">Головна</a></li>
+<li><a href="about.html">Про вчителя</a></li>
+<li><a href="materials.html">Матеріали</a></li>
+<li><a href="methodology.html">Методика</a></li>
+<li><a href="planning.html">Планування</a></li>
+<li><a href="tests.html">Тести</a></li>
+<li><a href="contacts.html">Контакти</a></li>
+<li class="subject-menu"><details><summary>Методика інформатики</summary><ul class="subject-links"><li><a href="professional.html">Інформатика у ЗП(ПТ)О</a></li><li><a href="college.html">Інформатика в ЗФПО</a></li><li><a href="project.html">Підсумковий проєкт</a></li></ul></details></li>
+<li class="dropdown">
+<a href="#">Педагогічна практика</a>
+<ul class="dropdown-menu">
+<li><a href="practice.html">📝 Практика ЗЗСО</a></li>
+<li><a href="practice-zpo.html">💻 Практика ЗПО</a></li>
+<li><a data-practice="3" href="#">🌐 Практика 3</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</header><main class="container" id="mainContent"><section class="zhero"><p>ПЕДАГОГІЧНА ПРАКТИКА · 2026</p><h1>Практика в закладі професійної освіти</h1><figure style="margin:20px 0 24px;border-radius:18px;overflow:hidden;background:#f5f1eb"><img src="https://vmvpu.vn.ua/assets/gallery/4/1454.jpg" alt="Фото входу до коледжу" loading="eager" fetchpriority="high" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain"><figcaption style="padding:12px;text-align:center">Фото закладу · вул. Стрілецька, 5</figcaption></figure><p>КЗ «Вінницький професійний коледж цифрових технологій та підприємництва»</p><p>Шипук Богдан Володимирович · 4 АПО · 02.11–29.11.2026</p></section><div class="zstats"><div><strong>12</strong> проведених занять</div><div><strong>3</strong> виховні заходи</div><div><strong>4</strong> тижні практики</div></div><h2>База та організація практики</h2><div class="zinfo"><p>Керівники від університету: Люльчак Світлана Юріївна, Кобися Володимир Михайлович. Викладач і класний керівник: Кандибальський Андрій Васильович.</p><p>Основний предмет — «Інформаційні технології в транспортній та складській логістиці» (групи № 22, 25). Додатковий — «Основи Web-дизайну» (група № 4).</p><p>Індивідуальний план: 02–27 листопада 2026 року. Ознайомлення з документацією, календарно-тематичним плануванням, відвідування демонстраційних уроків, підготовка і проведення занять та оформлення звітності.</p></div><h2 class="zsection">Проведені заняття та навчальні матеріали</h2><div class="zgrid"><article class="zlesson"><div class="zmeta">01 · 10.11.2026 · Група № 22</div><h3>Л.р. № 13. Облік розрахунків з підзвітними особами</h3><div class="zlinks"><a href="practice-zpo/lesson-01.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-01.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">02 · 10.11.2026 · Група № 22</div><h3>Л.р. № 14. Облік банківських операцій</h3><div class="zlinks"><a href="practice-zpo/lesson-02.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-02.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">03 · 10.11.2026 · Група № 25</div><h3>Облік основних засобів</h3><div class="zlinks"><a href="practice-zpo/lesson-03.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-03.pdf">Дидактичні матеріали · PDF</a><a href="practice-zpo/presentation-03.pptx">Презентація · PPTX</a></div></article><article class="zlesson"><div class="zmeta">04 · 10.11.2026 · Група № 25</div><h3>Л.р. № 6. Облік основних засобів</h3><div class="zlinks"><a href="practice-zpo/lesson-04.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-04.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">05 · 11.11.2026 · Група № 4</div><h3>Введення/виведення в JavaScript</h3><div class="zlinks"><a href="practice-zpo/lesson-05.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-05.pdf">Дидактичні матеріали · PDF</a><a href="practice-zpo/presentation-05.pptx">Презентація · PPTX</a></div></article><article class="zlesson"><div class="zmeta">06 · 11.11.2026 · Група № 4</div><h3>Циклічні конструкції JavaScript. Робота з таблицями DOM</h3><div class="zlinks"><a href="practice-zpo/lesson-06.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-06.pdf">Дидактичні матеріали · PDF</a><a href="practice-zpo/presentation-06.pptx">Презентація · PPTX</a></div></article><article class="zlesson"><div class="zmeta">07 · 12.11.2026 · Група № 4</div><h3>Форми. Створення Web form</h3><div class="zlinks"><a href="practice-zpo/lesson-07.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-07.pdf">Дидактичні матеріали · PDF</a><a href="practice-zpo/presentation-07.pptx">Презентація · PPTX</a></div></article><article class="zlesson"><div class="zmeta">08 · 12.11.2026 · Група № 25</div><h3>Облік МШП</h3><div class="zlinks"><a href="practice-zpo/lesson-08.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-08.pdf">Дидактичні матеріали · PDF</a><a href="practice-zpo/presentation-08.pptx">Презентація · PPTX</a></div></article><article class="zlesson"><div class="zmeta">09 · 16.11.2026 · Група № 4</div><h3>Призначення бібліотек jQuery</h3><div class="zlinks"><a href="practice-zpo/lesson-09.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-09.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">10 · 17.11.2026 · Група № 22</div><h3>Л.р. № 14. Облік банківських операцій (продовження)</h3><div class="zlinks"><a href="practice-zpo/lesson-10.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-10.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">11 · 18.11.2026 · Група № 4</div><h3>Засоби роботи з вебсторінками</h3><div class="zlinks"><a href="practice-zpo/lesson-11.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-11.pdf">Дидактичні матеріали · PDF</a></div></article><article class="zlesson"><div class="zmeta">12 · 24.11.2026 · Група № 22</div><h3>Аналітичний облік розрахунків з працівниками</h3><div class="zlinks"><a href="practice-zpo/lesson-12.pdf">План-конспект · PDF</a><a href="practice-zpo/didactic-12.pdf">Дидактичні матеріали · PDF</a></div></article></div><h2>Виховна робота</h2><div class="zgrid"><article class="zlesson"><div class="zmeta">11.11.2026 · Група № 4</div><h3>Профілактична бесіда «Куріння та електронні сигарети: небезпека для здоров’я»</h3></article><article class="zlesson"><div class="zmeta">16.11.2026 · Група № 4</div><h3>Виховна година «Здоровий спосіб життя - запорука успішного майбутнього»</h3></article><article class="zlesson"><div class="zmeta">18.11.2026 · Група № 4</div><h3>Контрольний виховний захід «Безпека в цифровому світі: як захистити себе в Інтернеті»</h3></article></div><h2>Висновок</h2><div class="zinfo">Під час практики я вдосконалив навички пояснення навчального матеріалу, використання цифрових технологій та організації самостійної роботи здобувачів освіти. Практика сприяла моєму професійному розвитку та підготовці до майбутньої педагогічної діяльності.</div></main><footer class="footer">
+<div class="footer-content">
+<div class="footer-text">© 2026 Вчитель інформатики - Шипук Богдан Володимирович</div>
+<div class="social-links">
+<a class="social-link" href="tel:+380628133862">📞 +38 (062) 813-38-62</a>
+<span class="contact-separator">|</span>
+<a class="social-link" href="https://instagram.com/mostikik" target="_blank">📷 @mostikik</a>
+<span class="contact-separator">|</span>
+<a class="social-link telegram" href="https://t.me/mostiKik" target="_blank">✈️ @mostiKik</a>
+</div>
+</div>
+</footer><script src="script.js"></script></body></html>
